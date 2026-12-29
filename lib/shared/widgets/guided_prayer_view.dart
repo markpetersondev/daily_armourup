@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 
 /// "Pray This Slowly" mode: reveals prayer lines one at a time with a calm
 /// progress indicator and Next / Pause / Restart controls.
@@ -104,17 +104,16 @@ class _GuidedPrayerViewState extends State<GuidedPrayerView> {
             child: AnimatedPadding(
               duration: const Duration(milliseconds: 600),
               curve: Curves.easeOut,
-              padding: EdgeInsets.only(
-                  bottom: 14, top: i < _revealed ? 0 : 8),
+              padding: EdgeInsets.only(bottom: 14, top: i < _revealed ? 0 : 8),
               child: Text(
                 widget.lines[i],
                 textAlign: TextAlign.center,
-                style: GoogleFonts.playfairDisplay(
+                style: TextStyle(
+                  fontFamily: AppTheme.serif,
                   fontSize: 20,
                   height: 1.5,
-                  fontWeight: i == _revealed - 1
-                      ? FontWeight.w600
-                      : FontWeight.w400,
+                  fontWeight:
+                      i == _revealed - 1 ? FontWeight.w600 : FontWeight.w400,
                   color: i == _revealed - 1
                       ? theme.colorScheme.onSurface
                       : theme.colorScheme.onSurfaceVariant,
@@ -130,8 +129,7 @@ class _GuidedPrayerViewState extends State<GuidedPrayerView> {
               onPressed: _restart,
               tooltip: 'Restart',
               iconSize: 26,
-              constraints:
-                  const BoxConstraints(minWidth: 48, minHeight: 48),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               icon: const Icon(Icons.replay_rounded),
             ),
             const SizedBox(width: 8),
@@ -139,19 +137,16 @@ class _GuidedPrayerViewState extends State<GuidedPrayerView> {
               onPressed: _done ? null : _togglePause,
               tooltip: _paused ? 'Resume' : 'Pause',
               iconSize: 28,
-              constraints:
-                  const BoxConstraints(minWidth: 56, minHeight: 56),
-              icon: Icon(_paused
-                  ? Icons.play_arrow_rounded
-                  : Icons.pause_rounded),
+              constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+              icon: Icon(
+                  _paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
             ),
             const SizedBox(width: 8),
             IconButton(
               onPressed: _done ? null : _next,
               tooltip: 'Next line',
               iconSize: 26,
-              constraints:
-                  const BoxConstraints(minWidth: 48, minHeight: 48),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               icon: const Icon(Icons.skip_next_rounded),
             ),
           ],

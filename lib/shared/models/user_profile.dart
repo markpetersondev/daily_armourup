@@ -107,7 +107,6 @@ class UserProfile {
     this.reminderPreferences = const ReminderPreferences(),
     this.onboardingCompleted = false,
     this.selectedThemeMode = ThemeMode.system,
-    this.journalLockEnabled = false,
   });
 
   final String name;
@@ -116,9 +115,6 @@ class UserProfile {
   final ReminderPreferences reminderPreferences;
   final bool onboardingCompleted;
   final ThemeMode selectedThemeMode;
-
-  /// App-level privacy toggle for the journal (a setting, not device security).
-  final bool journalLockEnabled;
 
   String get displayName => name.trim().isEmpty ? 'Friend' : name.trim();
 
@@ -129,7 +125,6 @@ class UserProfile {
     ReminderPreferences? reminderPreferences,
     bool? onboardingCompleted,
     ThemeMode? selectedThemeMode,
-    bool? journalLockEnabled,
   }) =>
       UserProfile(
         name: name ?? this.name,
@@ -138,7 +133,6 @@ class UserProfile {
         reminderPreferences: reminderPreferences ?? this.reminderPreferences,
         onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
         selectedThemeMode: selectedThemeMode ?? this.selectedThemeMode,
-        journalLockEnabled: journalLockEnabled ?? this.journalLockEnabled,
       );
 
   Map<String, dynamic> toJson() => {
@@ -148,7 +142,6 @@ class UserProfile {
         'reminderPreferences': reminderPreferences.toJson(),
         'onboardingCompleted': onboardingCompleted,
         'selectedThemeMode': selectedThemeMode.name,
-        'journalLockEnabled': journalLockEnabled,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -167,6 +160,5 @@ class UserProfile {
           (m) => m.name == json['selectedThemeMode'],
           orElse: () => ThemeMode.system,
         ),
-        journalLockEnabled: json['journalLockEnabled'] as bool? ?? false,
       );
 }

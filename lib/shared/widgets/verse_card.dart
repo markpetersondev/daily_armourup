@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../models/verse.dart';
 
 /// Large featured verse card with a deep-green gradient, subtle light rays,
@@ -72,11 +72,13 @@ class VerseCard extends StatelessWidget {
                     Row(
                       children: [
                         Icon(Icons.auto_awesome,
-                            size: 16, color: AppColors.softGold.withValues(alpha: 0.9)),
+                            size: 16,
+                            color: AppColors.softGold.withValues(alpha: 0.9)),
                         const SizedBox(width: 8),
                         Text(
                           'VERSE FOR TODAY',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
+                            fontFamily: AppTheme.sans,
                             fontSize: 11,
                             letterSpacing: 2,
                             fontWeight: FontWeight.w600,
@@ -88,7 +90,8 @@ class VerseCard extends StatelessWidget {
                     const SizedBox(height: 18),
                     Text(
                       '“${verse.text}”',
-                      style: GoogleFonts.playfairDisplay(
+                      style: TextStyle(
+                        fontFamily: AppTheme.serif,
                         fontSize: 21,
                         height: 1.45,
                         fontWeight: FontWeight.w500,
@@ -98,7 +101,8 @@ class VerseCard extends StatelessWidget {
                     const SizedBox(height: 14),
                     Text(
                       '— ${verse.reference}',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
+                        fontFamily: AppTheme.sans,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.softGold,
@@ -108,7 +112,8 @@ class VerseCard extends StatelessWidget {
                     Row(
                       children: [
                         _VerseAction(
-                          icon: isSaved ? Icons.bookmark : Icons.bookmark_outline,
+                          icon:
+                              isSaved ? Icons.bookmark : Icons.bookmark_outline,
                           label: isSaved ? 'Saved' : 'Save',
                           onTap: onSave,
                         ),
@@ -134,7 +139,8 @@ class VerseCard extends StatelessWidget {
                                 children: [
                                   Text(
                                     'Reflect',
-                                    style: GoogleFonts.inter(
+                                    style: TextStyle(
+                                      fontFamily: AppTheme.sans,
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                       color: AppColors.deepCharcoal,
@@ -193,7 +199,8 @@ class _VerseAction extends StatelessWidget {
                 const SizedBox(width: 7),
                 Text(
                   label,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
+                    fontFamily: AppTheme.sans,
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: AppColors.warmWhite,

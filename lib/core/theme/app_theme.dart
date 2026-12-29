@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 
-/// Light and dark themes for Armour & Prayer.
+/// Light and dark themes for Armour Up Daily.
 ///
-/// Headings use Playfair Display; body text uses Inter. Both themes are
+/// Headings use Playfair Display; body text uses Inter. Both fonts are bundled
+/// in assets/fonts so nothing is fetched over the network. Both themes are
 /// designed independently — dark mode is warm charcoal/green, not inverted.
 abstract final class AppTheme {
+  static const sans = 'Inter';
+  static const serif = 'PlayfairDisplay';
+
   static const double radiusCard = 24;
   static const double radiusButton = 16;
 
   static TextTheme _textTheme(Color body, Color heading) {
-    final base = GoogleFonts.interTextTheme();
-    final serif = GoogleFonts.playfairDisplay(color: heading);
+    final base = ThemeData.light().textTheme.apply(fontFamily: sans);
+    final serif = TextStyle(fontFamily: AppTheme.serif, color: heading);
     return base
         .apply(bodyColor: body, displayColor: heading)
         .copyWith(
@@ -23,16 +26,20 @@ abstract final class AppTheme {
           headlineLarge: serif.copyWith(fontSize: 28, fontWeight: FontWeight.w600, height: 1.2),
           headlineMedium: serif.copyWith(fontSize: 24, fontWeight: FontWeight.w600, height: 1.25),
           headlineSmall: serif.copyWith(fontSize: 21, fontWeight: FontWeight.w600, height: 1.25),
-          titleLarge: GoogleFonts.inter(
+          titleLarge: TextStyle(
+              fontFamily: sans,
               color: heading, fontSize: 18, fontWeight: FontWeight.w600, height: 1.3),
-          titleMedium: GoogleFonts.inter(
+          titleMedium: TextStyle(
+              fontFamily: sans,
               color: heading, fontSize: 16, fontWeight: FontWeight.w600, height: 1.35),
-          titleSmall: GoogleFonts.inter(
+          titleSmall: TextStyle(
+              fontFamily: sans,
               color: heading, fontSize: 14, fontWeight: FontWeight.w600, height: 1.35),
-          bodyLarge: GoogleFonts.inter(color: body, fontSize: 16, height: 1.5),
-          bodyMedium: GoogleFonts.inter(color: body, fontSize: 14, height: 1.5),
-          bodySmall: GoogleFonts.inter(color: body, fontSize: 12, height: 1.45),
-          labelLarge: GoogleFonts.inter(
+          bodyLarge: TextStyle(fontFamily: sans, color: body, fontSize: 16, height: 1.5),
+          bodyMedium: TextStyle(fontFamily: sans, color: body, fontSize: 14, height: 1.5),
+          bodySmall: TextStyle(fontFamily: sans, color: body, fontSize: 12, height: 1.45),
+          labelLarge: TextStyle(
+              fontFamily: sans,
               color: heading, fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.2),
         );
   }

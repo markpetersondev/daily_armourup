@@ -198,20 +198,6 @@ class ProfileScreen extends ConsumerWidget {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   child: Column(
                     children: [
-                      SwitchListTile(
-                        value: profile.journalLockEnabled,
-                        onChanged: (v) => ref
-                            .read(userProfileProvider.notifier)
-                            .update(profile.copyWith(journalLockEnabled: v)),
-                        secondary: const Icon(Icons.lock_outline,
-                            color: AppColors.warmGold),
-                        title: const Text('Journal Privacy Lock'),
-                        subtitle: const Text(
-                            'Add an extra layer of privacy before opening '
-                            'your journal. This is an app setting, not device '
-                            'security.'),
-                      ),
-                      const Divider(height: 1),
                       const ListTile(
                         leading: Icon(Icons.phonelink_lock_outlined),
                         title: Text('Stored on this device'),
@@ -247,7 +233,7 @@ class ProfileScreen extends ConsumerWidget {
                       const Divider(height: 1),
                       const ListTile(
                         leading: Icon(Icons.info_outline),
-                        title: Text('Armour & Prayer'),
+                        title: Text('Armour Up Daily'),
                         subtitle: Text('Version 1.0.0 · Stand firm. Pray first.'),
                       ),
                     ],
