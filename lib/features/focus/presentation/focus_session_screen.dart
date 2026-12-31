@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,9 +19,13 @@ import 'focus_screen.dart';
 /// The active Sacred Focus session: calm countdown, pause/resume, and a
 /// peaceful completion screen with an optional reflection.
 class FocusSessionScreen extends ConsumerStatefulWidget {
-  const FocusSessionScreen({super.key, required this.config});
+  const FocusSessionScreen({super.key, required this.config, this.now});
 
   final FocusSessionConfig config;
+
+  /// Overrides the current time in tests.
+  @visibleForTesting
+  final DateTime Function()? now;
 
   @override
   ConsumerState<FocusSessionScreen> createState() =>
@@ -28,9 +33,13 @@ class FocusSessionScreen extends ConsumerStatefulWidget {
 }
 
 class _FocusSessionScreenState extends ConsumerState<FocusSessionScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late int _remainingSeconds;
   Timer? _timer;
+
+  /// When the running session ends. The countdown is measured against this,
+  /// so time keeps counting while iOS suspends the app (screen locked).
+  DateTime? _endsAt;
   bool _paused = false;
   bool _finished = false;
   bool _completedFully = false;
@@ -45,6 +54,7 @@ class _FocusSessionScreenState extends ConsumerState<FocusSessionScreen>
   void initState() {
     super.initState();
     _remainingSeconds = _totalSeconds;
+    WidgetsBinding.instance.addObserver(this);
     _breathe = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
@@ -54,32 +64,51 @@ class _FocusSessionScreenState extends ConsumerState<FocusSessionScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     _breathe.dispose();
     _reflectionController.dispose();
     super.dispose();
   }
 
+  DateTime _now() => widget.now?.call() ?? clock.now();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Catch up straight away when the user comes back to the app.
+    if (state == AppLifecycleState.resumed && _endsAt != null) _tick();
+  }
+
   void _startTimer() {
     _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_remainingSeconds <= 1) {
-        _timer?.cancel();
-        setState(() {
-          _remainingSeconds = 0;
-          _finished = true;
-          _completedFully = true;
-        });
-      } else {
-        setState(() => _remainingSeconds--);
-      }
-    });
+    _endsAt = _now().add(Duration(seconds: _remainingSeconds));
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  void _tick() {
+    final endsAt = _endsAt;
+    if (endsAt == null || _finished) return;
+    final left = endsAt.difference(_now()).inMilliseconds;
+    if (left <= 0) {
+      _timer?.cancel();
+      _endsAt = null;
+      setState(() {
+        _remainingSeconds = 0;
+        _finished = true;
+        _completedFully = true;
+      });
+    } else {
+      setState(() => _remainingSeconds = (left / 1000).ceil());
+    }
   }
 
   void _togglePause() {
+    if (!_paused) _tick();
+    if (_finished) return;
     setState(() => _paused = !_paused);
     if (_paused) {
       _timer?.cancel();
+      _endsAt = null;
       _breathe.stop();
     } else {
       _startTimer();
@@ -88,7 +117,10 @@ class _FocusSessionScreenState extends ConsumerState<FocusSessionScreen>
   }
 
   void _endEarly() {
+    if (_endsAt != null) _tick();
+    if (_finished) return; // the time ran out first, so it counts as completed
     _timer?.cancel();
+    _endsAt = null;
     setState(() {
       _finished = true;
       _completedFully = false;

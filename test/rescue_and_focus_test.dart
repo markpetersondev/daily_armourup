@@ -1,9 +1,11 @@
+import 'package:clock/clock.dart';
 import 'package:daily_armourup/core/storage/local_storage_service.dart';
 import 'package:daily_armourup/features/focus/presentation/focus_screen.dart';
 import 'package:daily_armourup/features/focus/presentation/focus_session_screen.dart';
 import 'package:daily_armourup/features/rescue/data/rescue_content.dart';
 import 'package:daily_armourup/features/rescue/presentation/recovery_screen.dart';
 import 'package:daily_armourup/features/rescue/presentation/rescue_flow_screen.dart';
+import 'package:daily_armourup/features/rescue/presentation/rescue_screen.dart';
 import 'package:daily_armourup/shared/models/focus_session.dart';
 import 'package:daily_armourup/shared/models/journal_entry.dart';
 import 'package:daily_armourup/shared/models/rescue_session.dart';
@@ -97,8 +99,8 @@ void main() {
     expect(entries, hasLength(1));
     expect(entries.single.type, JournalEntryType.temptationTrigger);
     expect(entries.single.title, 'Recovery: Anger');
-    expect(entries.single.content,
-        'Trigger: Traffic\n\nBefore this: A long day');
+    expect(
+        entries.single.content, 'Trigger: Traffic\n\nBefore this: A long day');
     expect(container.read(rescueSessionsProvider), hasLength(1));
   });
 
@@ -132,5 +134,61 @@ void main() {
     expect(entries.single.type, JournalEntryType.reflection);
     expect(entries.single.content, 'He was near');
     expect(container.read(focusSessionsProvider), hasLength(1));
+  });
+
+  testWidgets('Focus timer keeps counting while the phone is locked',
+      (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    // iOS suspends the app while the screen is locked, so no ticks arrive.
+    // Simulate that by moving the clock on without pumping.
+    var lockedFor = Duration.zero;
+    await pumpScreen(
+      tester,
+      FocusSessionScreen(
+        config: const FocusSessionConfig(
+          mode: FocusMode.prayer,
+          duration: Duration(minutes: 10),
+          showVerse: false,
+        ),
+        now: () => clock.now().add(lockedFor),
+      ),
+    );
+    for (var i = 0; i < 9; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.text('09:50'), findsOneWidget);
+
+    lockedFor = const Duration(minutes: 5);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('04:49'), findsOneWidget);
+
+    // Pause and resume still hold the remaining time.
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pump();
+    lockedFor += const Duration(minutes: 2);
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('04:49'), findsOneWidget);
+    await tester.tap(find.byTooltip('Resume'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('04:48'), findsOneWidget);
+  });
+
+  group('crisis note points to real-world help', () {
+    const note = "If you're in danger or thinking about harming yourself";
+    testWidgets('on Rescue', (tester) async {
+      await pumpScreen(tester, const RescueScreen());
+      await tester.scrollUntilVisible(find.textContaining(note), 200,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.textContaining(note), findsOneWidget);
+    });
+    testWidgets('on Recovery', (tester) async {
+      await pumpScreen(
+          tester, const RecoveryScreen(category: RescueCategory.fear));
+      await tester.scrollUntilVisible(find.textContaining(note), 200,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.textContaining(note), findsOneWidget);
+    });
   });
 }

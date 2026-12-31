@@ -39,6 +39,7 @@ dependencies:
   shared_preferences: ^2.5.3
   google_fonts: ^6.3.0
   intl: ^0.20.2
+  clock: ^1.1.2
   url_launcher: ^6.3.1
   package_info_plus: ^10.2.2
 
