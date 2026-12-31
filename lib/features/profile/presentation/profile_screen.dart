@@ -12,6 +12,7 @@ import '../../../shared/providers/habit_providers.dart';
 import '../../../shared/providers/journal_providers.dart';
 import '../../../shared/widgets/premium_card.dart';
 import '../../../shared/widgets/section_header.dart';
+import '../../onboarding/providers/onboarding_provider.dart';
 import '../../support/contact_support.dart';
 
 /// Profile: identity, journey summaries, settings, My Armour, and reset.
@@ -398,6 +399,8 @@ class ProfileScreen extends ConsumerWidget {
     ref.invalidate(savedPrayersProvider);
     ref.invalidate(journalEntriesProvider);
     ref.invalidate(spiritualHabitsProvider);
+    // The onboarding draft lives in memory; clear it so old answers aren't pre-filled.
+    ref.invalidate(onboardingProvider);
     if (context.mounted) context.go(AppRoutes.onboarding);
   }
 }
