@@ -11,6 +11,7 @@ import 'shared/providers/app_providers.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _registerFontLicenses();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final storage = await LocalStorageService.init();
   runApp(
     ProviderScope(
