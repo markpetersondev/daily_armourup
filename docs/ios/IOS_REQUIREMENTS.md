@@ -68,7 +68,7 @@ iOS, which is correct because iOS shows no system message.
 | In-app purchase rules | Only if selling digital content | ✅ Not applicable |
 | App Tracking Transparency prompt | Only if tracking | ✅ Not applicable: no tracking or ads |
 | Permission usage descriptions (`NS…UsageDescription`) | Only for permissions used | ✅ None used (no camera, photos, location, etc.). When reminders return, notification permission is requested in code; no `Info.plist` key is needed |
-| Privacy manifest (`PrivacyInfo.xcprivacy`) | For required-reason APIs | ⚠️ Probably covered by Flutter's and the plugins' own manifests (`shared_preferences`, `url_launcher`). Confirm with Xcode's privacy report when archiving |
+| Privacy manifest (`PrivacyInfo.xcprivacy`) | For required-reason APIs | ✅ Added in `ios/Runner/PrivacyInfo.xcprivacy`: no tracking, no collected data, UserDefaults reason `CA92.1`. The plugins also ship their own manifests |
 | Works offline / no broken links | Expected by review (2.1) | ✅ Tested on Android; retest on iPhone |
 | Doesn't crash on review devices | Expected by review (2.1) | ⚠️ Not yet tested on iPhone |
 
