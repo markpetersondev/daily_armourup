@@ -18,6 +18,7 @@
 - [TESTERS_COMMUNITY_NOTES.md](android/TESTERS_COMMUNITY_NOTES.md): research on the paid tester service
 
 ## ios/
+- [IOS_FIRST_RELEASE_CHECKLIST.md](ios/IOS_FIRST_RELEASE_CHECKLIST.md): **start here.** What's done and what's left for the first release, in order
 - [IOS_REQUIREMENTS.md](ios/IOS_REQUIREMENTS.md): what's done, what's mandatory, required code features, support page and FAQ
 - [IOS_SETUP.md](ios/IOS_SETUP.md): upgrading the Mac tools and project changes
 - [APP_STORE_RELEASE.md](ios/APP_STORE_RELEASE.md): App Store Connect and submission
