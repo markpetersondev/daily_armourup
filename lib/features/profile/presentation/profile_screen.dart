@@ -237,6 +237,14 @@ class ProfileScreen extends ConsumerWidget {
                         title: Text('Armour Up Daily'),
                         subtitle: Text('Version 1.0.0 · Stand firm. Pray first.'),
                       ),
+                      const Divider(height: 1),
+                      const ListTile(
+                        leading: Icon(Icons.auto_stories_outlined),
+                        title: Text('Scripture'),
+                        subtitle: Text(
+                            'Scripture quotations are from the Berean Standard '
+                            'Bible (BSB), dedicated to the public domain.'),
+                      ),
                     ],
                   ),
                 ),
