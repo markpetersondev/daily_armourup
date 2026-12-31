@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/router/app_router.dart';
+import '../../onboarding/providers/onboarding_provider.dart';
 import '../../../shared/providers/app_providers.dart';
 import '../../../shared/providers/habit_providers.dart';
 import '../../../shared/providers/journal_providers.dart';
@@ -339,6 +340,7 @@ class ProfileScreen extends ConsumerWidget {
     ref.invalidate(savedPrayersProvider);
     ref.invalidate(journalEntriesProvider);
     ref.invalidate(spiritualHabitsProvider);
+    ref.invalidate(onboardingProvider);
     if (context.mounted) context.go(AppRoutes.onboarding);
   }
 }
