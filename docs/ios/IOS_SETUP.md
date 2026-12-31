@@ -272,15 +272,13 @@ text, which was copied from ChatGPT and looked like the NIV.
 A copy is kept at [scripture/bsb.txt](../product/scripture/bsb.txt). It isn't bundled with the app. Any
 new verse should be copied from that file, not from an AI tool or from memory.
 
-### 4.9 Add crisis support wording (deferred until after the MVP)
+### 4.9 Add crisis support wording (done)
 
-> **Status:** built, but hidden for the MVP release by decision. The widget is in
-> `lib/features/rescue/widgets/crisis_support_note.dart`. To turn it back on, uncomment
-> the marked lines (the import and the note at the end of the list) in
-> `rescue_screen.dart` and `recovery_screen.dart`.
+> **Status:** turned on for v1 on 31 Dec 2026. The widget is in
+> `lib/features/rescue/widgets/crisis_support_note.dart` and shows on Rescue and Recovery.
 
-Rescue offers help with anxiety, addiction and negative thoughts, and the app has no
-crisis wording while this note is hidden. The note adds a short line to Rescue and
+Rescue offers help with anxiety, addiction and negative thoughts, so the note adds a
+short line to Rescue and
 Recovery:
 
 > If you're in danger or thinking of harming yourself, please contact your local

@@ -6,7 +6,6 @@ these are committed plans. Last updated 8 Nov 2026.
 | Feature | State in the MVP | Effort to add | Code to bring back |
 |---|---|---|---|
 | [Reminders](#reminders) | Hidden | Medium | Commented out, plus new code |
-| [Crisis support note](#crisis-support-note) | Hidden | Very small | Commented out |
 | [Verse sharing](#verse-sharing) | Removed | Small | `5cd7386` (button only) |
 | [Ambient sound](#ambient-sound) | Removed | Medium | `5cd7386` (toggle only) |
 | [Journal Privacy Lock](#journal-privacy-lock) | Removed | Small to medium | `c44ac0c` (toggle only) |
@@ -36,18 +35,7 @@ preferences are still in the profile data.
 
 ## Crisis support note
 
-**What it does:** a short line on Rescue and Recovery pointing people in danger to local
-emergency services or someone they trust.
-
-**Why it's out:** owner decision for the MVP.
-
-**What exists:** `lib/features/rescue/widgets/crisis_support_note.dart` is finished.
-
-**To add it:** uncomment the marked lines in `rescue_screen.dart` and
-`recovery_screen.dart`. See [IOS_SETUP.md](../ios/IOS_SETUP.md) step 4.9.
-
-**Watch out for:** turn this on first if App Review raises it. Rescue covers anxiety,
-addiction and negative thoughts, so this is the first item to reconsider after launch.
+Turned on for v1 on 31 Dec 2026, so it's no longer in the backlog.
 
 ## Verse sharing
 

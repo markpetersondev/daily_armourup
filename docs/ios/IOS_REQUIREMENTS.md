@@ -28,7 +28,7 @@ page**, and the **App Store Connect paperwork**.
 | Privacy policy link inside the app (guideline 5.1.1) | Profile → About → Privacy Policy |
 | No network use; fonts and content bundled | `GoogleFonts.config.allowRuntimeFetching = false` |
 | Journal Privacy Lock removed (it locked nothing) | Profile |
-| Reminders, crisis note and ambient sound hidden for v1 | See [POST_MVP_BACKLOG.md](../product/POST_MVP_BACKLOG.md) |
+| Reminders and ambient sound hidden for v1; crisis note shown | See [POST_MVP_BACKLOG.md](../product/POST_MVP_BACKLOG.md) |
 | Scripture licence and credit (Berean Standard Bible) | Profile → About → Scripture |
 | Open-source licences, including the bundled fonts | Profile → About → Open-source licences |
 | Accessibility: labels, 48dp targets, WCAG AA contrast, large text | `test/accessibility_test.dart` |
@@ -61,7 +61,7 @@ iOS, which is correct because iOS shows no system message.
 ### Required by Apple
 | Feature | Needed? | Status |
 |---|---|---|
-| UIScene lifecycle | **Yes**, from the iOS 27 SDK | ❌ Not done (needs Flutter 3.41+) |
+| UIScene lifecycle | Not enforced yet | ⚠️ Skipped for v1 (31 Dec): the app launches with Xcode 27.3 in legacy mode. Migrate on the next Flutter upgrade |
 | Privacy policy reachable inside the app | **Yes** (5.1.1) | ✅ Profile → Privacy Policy |
 | Account deletion | Only if the app has accounts | ✅ Not applicable: no accounts. Reset all app data covers erasing |
 | Sign in with Apple | Only if third-party login is offered | ✅ Not applicable |
@@ -77,8 +77,8 @@ iOS, which is correct because iOS shows no system message.
 |---|---|---|
 | **Help & support in Profile** | Reviewers and users look for a way to get help | ✅ Done 16 Nov 2026: Profile → Help & support → **Help & FAQ** (in-app, works offline) and **Contact us** (email with the app version filled in) |
 | **Version from the build, not hardcoded** | So it never goes stale | ✅ Done 16 Nov 2026 with `package_info_plus`: Profile shows e.g. "Version 1.0.0 (1)" |
-| **Crisis / "not professional care" note** | Rescue covers temptation, anxiety and negative thoughts. A short note with a link to find help reassures reviewers that it doesn't replace professional care | ❌ Built but hidden (IOS_SETUP step 4.9). Decide before submitting |
-| **Focus timer survives the app being suspended** | iOS suspends apps quickly, so a tick-based timer may pause | ⚠️ Works on Android; untested on iOS. Fix if needed by timing from the end time |
+| **Crisis / "not professional care" note** | Rescue covers temptation, anxiety and negative thoughts. A short note with a link to find help reassures reviewers that it doesn't replace professional care | ✅ Shown on Rescue and Recovery (31 Dec 2026) |
+| **Focus timer survives the app being suspended** | iOS suspends apps quickly, so a tick-based timer may pause | ✅ Fixed 31 Dec 2026: counts down to an end time, so locked time is counted. Confirm on an iPhone |
 | **VoiceOver pass** | Accessibility on iOS | ⚠️ Android checks pass; VoiceOver untested |
 
 | **Close the keyboard by tapping outside or scrolling** | iPhone multi-line keyboards have no "Done" key and there is no back button | ✅ Done 16 Nov 2026, app-wide in `lib/main.dart` |

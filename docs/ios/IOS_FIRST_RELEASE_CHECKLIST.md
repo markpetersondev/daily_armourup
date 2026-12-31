@@ -14,13 +14,11 @@ this page is newer.
 ## Next steps, in order
 
 1. ⬜ Confirm your **Apple Developer Program** membership is active
-2. ⬜ **Upgrade Flutter** to 3.41 or later, which also does the **UIScene migration**
-3. ⬜ **Decide on the crisis note** in Rescue
-4. ⬜ **Test the app** on the iPhone simulator, an iPad simulator and a real iPhone
-5. ⬜ Fill in **App Store Connect**: app record, listing, age rating, App Privacy
-6. ⬜ **Take the screenshots**
-7. ⬜ **Build and upload** with `flutter build ipa`, then test with **TestFlight**
-8. ⬜ **Submit for review**, then release
+2. ⬜ **Test the app** on the iPhone simulator, an iPad simulator and a real iPhone
+3. ⬜ Fill in **App Store Connect**: app record, listing, age rating, App Privacy
+4. ⬜ **Take the screenshots**
+5. ⬜ **Build and upload** with `flutter build ipa`, then test with **TestFlight**
+6. ⬜ **Submit for review**, then release
 
 Details for each are below.
 
@@ -44,9 +42,11 @@ Details for each are below.
 | ✅ | Privacy Policy link in the app | Profile → About |
 | ✅ | Help & FAQ and Contact us in Profile | Contact us fills in the app version |
 | ✅ | Reset all app data erases everything | Also clears unfinished onboarding answers (fixed 31 Dec) |
-| ✅ | Features that don't work are removed or hidden | Journal lock removed; reminders, ambient sound and crisis note hidden |
+| ✅ | Features that don't work are removed or hidden | Journal lock removed; reminders and ambient sound hidden |
+| ✅ | Crisis note shown on Rescue and Recovery | Points people in danger to emergency services. Turned on 31 Dec |
+| ✅ | Focus timer keeps real time when the phone is locked | Counts down to an end time. Fixed 31 Dec, with a test |
 | ✅ | Accessibility: labels, tap targets, contrast, large text | `test/accessibility_test.dart` |
-| ✅ | Analyzer clean, 72 tests pass | 31 Dec 2026 |
+| ✅ | Analyzer clean, all tests pass | 31 Dec 2026 |
 | ✅ | iOS release build succeeds with Xcode 27.3 | 31 Dec 2026, manifest included |
 | ✅ | App launches on the iOS 27 simulator | 31 Dec 2026, iPhone 17 |
 
@@ -56,15 +56,15 @@ Details for each are below.
 |---|---|---|
 | ⬜ | **2.1 Apple Developer Program** ($99/year) is active | Needed to upload and use TestFlight. Approval can take a few days |
 | ✅ | macOS 27.3 and Xcode 27.3 | Already on this Mac. Meets the April 2027 iOS 27 SDK rule |
-| ⬜ | **2.2 Upgrade Flutter** from 3.38.5 to 3.41+ | `flutter upgrade`. Needed for 2.3, and `flutter build ios --simulator` currently fails with Xcode 27 even though Xcode's own build works |
-| ⚠️ | **2.3 UIScene migration** | The app launches today in "legacy" mode. Apple is phasing that out, so migrate: Flutter 3.41+ does it automatically ([IOS_SETUP.md](IOS_SETUP.md) step 4.1). Then rerun tests and the simulator check |
+| ✅ | **2.2 Flutter 3.38.5** stays | Not upgraded, because other projects on this Mac use it. `flutter build ios --simulator` fails with Xcode 27, so run simulator builds from Xcode (`ios/Runner.xcworkspace`, Run) instead. Release builds with `flutter build ios` work |
+| ✅ | **2.3 UIScene migration** | Skipped for v1 by decision. The app launches and runs with Xcode 27.3 in "legacy" mode, and App Review doesn't check for it. Do it when Flutter is next upgraded for this project (3.41+ migrates automatically) |
 | ✅ | CocoaPods 1.17.0 | |
 
 ## 3. Decisions
 
 | | Item | Notes |
 |---|---|---|
-| ⬜ | **Crisis note in Rescue** | Built but hidden. Rescue covers temptation, anxiety and negative thoughts, and App Review looks closely at that. Recommended: turn it on for v1 ([IOS_SETUP.md](IOS_SETUP.md) step 4.9) |
+| ✅ | **Crisis note in Rescue** | Turned on for v1 (31 Dec) |
 | ⬜ | **Publisher name** | The privacy policy says "Mark Peterson" and the copyright line says "2026 Mark Peterson". Make sure it matches the seller name on your Apple Developer account |
 | ⬜ | **EU trader status** | Trader shows your address, phone and email on EU listings. See [APP_STORE_RELEASE.md](APP_STORE_RELEASE.md) step 1 |
 
@@ -86,7 +86,7 @@ iPad, where it shows in an iPhone-sized window. The iPad simulator is enough to 
 | ⬜ | **iPad simulator** (iPad Pro 11-inch) | Launches, nothing cut off or broken |
 | ⬜ | **Real iPhone** through TestFlight | Same pass as the simulator |
 | ⬜ | Airplane mode | Everything works with no connection |
-| ⬜ | Focus timer in the background | iOS suspends apps quickly. Lock the phone mid-session and check the time is right on return |
+| ⬜ | Focus timer with the phone locked | Fixed in code. Confirm on the iPhone: lock it mid-session and check the time is right on return |
 | ⬜ | Reset all app data | Everything erased, back to onboarding with empty answers |
 | ⬜ | Dark mode and large text | Settings → Display & Brightness, and Text Size |
 | ⬜ | VoiceOver quick pass | Main buttons are read out sensibly |
@@ -124,7 +124,7 @@ are in [APP_STORE_RELEASE.md](APP_STORE_RELEASE.md) step 8.
 | | Item | Notes |
 |---|---|---|
 | ⬜ | Version is `1.0.0+1` in `pubspec.yaml` | Raise the build number (`+2`, `+3`, …) for every later upload |
-| ⬜ | `flutter clean && flutter pub get && flutter build ipa --release` | Not yet tried on this Mac; do it after the Flutter upgrade |
+| ⬜ | `flutter clean && flutter pub get && flutter build ipa --release` | Not yet tried on this Mac. If it fails like the simulator build, archive from Xcode instead: Product → Archive |
 | ⬜ | Validate and distribute | Open `build/ios/archive/Runner.xcarchive` in Xcode → Validate App → Distribute App |
 | ⬜ | Install from TestFlight and run section 5 again | |
 | ⬜ | Choose **Manually release** | So you pick the launch day |

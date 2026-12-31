@@ -76,8 +76,8 @@ Store), so what TalkBack reads was checked through the Android accessibility tre
 | Streaks and stats across a day change | Emulator clock change plus tests | Pass after the fixes above |
 | Data survives an app update | Emulator: data entered, then newer builds installed over it | Pass |
 
-**Still to check:** the Focus timer when the app is in the background on iOS, where apps are
-suspended; and TalkBack. On Android the switches in Manage Practices are not announced with
+**Still to check:** the Focus timer when the app is in the background on a real iPhone (fixed in
+code on 31 Dec 2026 to count down to an end time); and TalkBack. On Android the switches in Manage Practices are not announced with
 the practice's name to UI automation, which suggests TalkBack may only say "Switch, on".
 
 ### 8 Nov 2026: Scripture replaced with the Berean Standard Bible
@@ -302,7 +302,7 @@ Features described in the PRD or shown in the app that aren't available in the M
 | Reminders (PRD 7.11) | UI built but hidden, and no notifications are sent | Post-MVP, see [IOS_SETUP.md](../ios/IOS_SETUP.md) step 4.6 |
 | Backup (PRD 7.12) | Not built | Post-MVP, removed from the App Store description |
 | Journal Privacy Lock | Toggle saved a setting but locked nothing, now removed | Removed for v1; needs `local_auth` if built later |
-| Crisis support note | Built but hidden | Post-MVP, see [IOS_SETUP.md](../ios/IOS_SETUP.md) step 4.9 |
+| Crisis support note | Shown on Rescue and Recovery | Turned on for v1 (31 Dec 2026) |
 | Verse sharing | Placeholder button removed | Out of scope for v1, as the PRD states |
 | Ambient sound (PRD 7.7) | Toggle played no audio, now removed | Post-MVP; needs an audio package and sounds |
 | iPad layout | Not supported on iOS | iPhone only for v1 |
